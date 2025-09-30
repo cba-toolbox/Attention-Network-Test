@@ -106,9 +106,9 @@ const getUserDefinedSettings = () => ({
       upper: {
         target: { x: '50%', y: '45%' },
         flanker: [
-          { x: '36%', y: '45%' }, 
-          { x: '43%', y: '45%' }, 
-          { x: '57%', y: '45%' }, 
+          { x: '36%', y: '45%' },
+          { x: '43%', y: '45%' },
+          { x: '57%', y: '45%' },
           { x: '64%', y: '45%' },
         ],
       },
@@ -119,9 +119,9 @@ const getUserDefinedSettings = () => ({
       lower: {
         target: { x: '50%', y: '55%'},
         flanker: [
-          { x: '36%', y: '55%' }, 
-          { x: '43%', y: '55%' }, 
-          { x: '57%', y: '55%' }, 
+          { x: '36%', y: '55%' },
+          { x: '43%', y: '55%' },
+          { x: '57%', y: '55%' },
           { x: '64%', y: '55%' },
         ],
       },
@@ -140,7 +140,7 @@ const getUserDefinedSettings = () => ({
      * フランカー試行の時間を指定します。
      */
     duration: 1700,
-  
+
     /**
      * フランカー試行に対するレスポンス キーを指定します。
      */
@@ -183,7 +183,7 @@ const getUserDefinedSettings = () => ({
   /**
    * 試行前の準備の時間を指定します。
    */
-  readyDuration: 2000,
+  readyDuration: 5000,
 
 
   /**
@@ -255,7 +255,7 @@ const getUserDefinedSettings = () => ({
    * 画像ファイルを格納したディレクトリのパスを指定します。
    * html ファイルからの相対パスで指定してください。
    */
-  imageDirectory: 'Attention-Network-Test/images/',
+  imageDirectory: 'attention-networks-task/images/',
 });
 
 
@@ -318,8 +318,8 @@ const setFullScreen = () => {
     return {
       type: jsPsychFullscreen,
       message: "<p><span style='font-size:20pt;'>それでは課題をはじめます。</span></p>" +
-               "<p><span style='font-size:20pt;'>以下の「開始」を押すと，全画面になって課題がはじまります。</span></p>" + 
-               "<p><span style='font-size:20pt;'>課題を途中で終了する場合は、エスケープ キーを押して全画面を解除し、</span></p>" + 
+               "<p><span style='font-size:20pt;'>以下の「開始」を押すと，全画面になって課題がはじまります。</span></p>" +
+               "<p><span style='font-size:20pt;'>課題を途中で終了する場合は、エスケープ キーを押して全画面を解除し、</span></p>" +
                "<p><span style='font-size:20pt;'>ブラウザーを閉じてください。</span></p>",
       button_label: "<p style='font-size:20px'>開始</p>",
       fullscreen_mode: true,
@@ -358,21 +358,21 @@ const showTaskInstruction = (settings) => ({
   pages: [
     // 1 ページ目
     '<p style="font-size: 2vmin; line-height: 1.8em; text-align: left; width: 800px;">' +
-    'この課題では、注意について測定をします。<br>' +  
+    'この課題では、注意について測定をします。<br>' +
     '<br>' +
     '画面上に左または右を指す矢印が表示されます。<br>' +
-    '<br>' + 
+    '<br>' +
     '場合によって、矢印の左側と右側に 2 個ずつ矢印が表示されることがあります。<br>' +
     'それらの矢印は、中央の矢印と同じ方向を指している場合とそうでない場合があります。<br>' +
-    '<br></p>' + 
+    '<br></p>' +
     '<p style="text-align: center; width: 800px;">' +
     `<img src="${settings.images.llrll.path}" width="80%" height="80%"></img></p>` +
     '<p style="font-size: 2vmin; line-height: 1.8em; text-align: left; width: 800px;">' +
-    '<br>' + 
-    '<br>' + 
+    '<br>' +
+    '<br>' +
     '矢印が表示されたら、<font color="red">中央の矢印の指す方向</font>を回答してください。<br>' +
-    '(上記の例では、赤線で囲った中央の矢印の指している「右」と回答します。)<br>' + 
-    '<br></p>' + 
+    '(上記の例では、赤線で囲った中央の矢印の指している「右」と回答します。)<br>' +
+    '<br></p>' +
     '<div style="position: absolute; left:80%; top: 90%; transform: translate(-50%, -50%); font-size: 2vmin;">' +
     '進む： スペースキー</div>',
 
@@ -381,16 +381,16 @@ const showTaskInstruction = (settings) => ({
     `<img src="${settings.images.lllll.path}" width="80%" height="80%"></img></p>` +
     '<p style="font-size: 2vmin; line-height: 1.8em; text-align: left; width: 800px;">' +
     `中央の矢印が左を指している場合は、'${settings.responseKey.left}' キーを押してください。<br>` +
-    '<br>' + 
-    '<br>' + 
-    '<br></p>' + 
+    '<br>' +
+    '<br>' +
+    '<br></p>' +
     '<p style="text-align: center; width: 800px;">' +
     `<cemter><img src="${settings.images.llrll.path}" width="80%" height="80%"></img></center></p>` +
     '<p style="font-size: 2vmin; line-height: 1.8em; text-align: left; width: 800px;">' +
     `中央の矢印が右を指している場合は、'${settings.responseKey.right}' キーを押してください。<br>` +
-    '<br>' + 
-    '<br>' + 
-    'キー押しにかかる時間と正誤を記録しますので、できるだけ早く正確にキーを押してください。</p>' +
+    '<br>' +
+    '<br>' +
+    'キー押しにかかる時間と正誤を記録しますので、<font color="red">できるだけ早く正確に</font>キーを押してください。</p>' +
     `<div style="position: absolute; left:${settings.drawingInfo.keyReminder.left.position.x}; ` +
     `top: ${settings.drawingInfo.keyReminder.left.position.y}; transform: translate(-50%, -50%);` +
     `font-size: ${calculateFontSize(settings.drawingInfo.keyReminder.left.size,
@@ -409,17 +409,17 @@ const showTaskInstruction = (settings) => ({
     // 3 ページ目
     '<p style="font-size: 2vmin; line-height: 1.8em; text-align: left; width: 800px;">' +
     '画面の中央には＋マークが表示され、矢印は＋マークの上または下に表示されます。<br>' +
-    '<br>' + 
+    '<br>' +
     '課題中は出来るだけ＋マークに注意を固定するようにしてください。<br>' +
-    '<br>' + 
-    '<br>' + 
-    '<br></p>' + 
+    '<br>' +
+    '<br>' +
+    '<br></p>' +
     '<p style="text-align: center; width: 800px;">' +
     `<img src="${settings.images.fixation.path}" width="60%" height="60%"></img></p>` +
     '<p style="font-size: 2vmin; line-height: 1.8em; text-align: left; width: 800px;">' +
-    '<br>' + 
-    '<br>' + 
-    '<br>' + 
+    '<br>' +
+    '<br>' +
+    '<br>' +
     '</p>' +
     '<div style="position: absolute; left:20%; top: 90%; transform: translate(-50%, -50%); font-size: 2vmin;">' +
     '戻る： \'B\' キー</div>' +
@@ -429,19 +429,19 @@ const showTaskInstruction = (settings) => ({
     // 4 ページ目
     '<p style="font-size: 2vmin; line-height: 1.8em; text-align: left; width: 800px;">' +
     '矢印が表示される直前に黒い星マークが点滅することがあります。' +
-    '<br>' + 
+    '<br>' +
     'これらの星は、矢印が表示される場所を示しています。' +
-    '<br>' + 
-    '<br></p>' + 
+    '<br>' +
+    '<br></p>' +
     '<p style="text-align: left; width: 800px;">' +
     `<img src="${settings.images.cue.path}" width="90%" height="90%"></img></p>` +
     '<p style="font-size: 2vmin; line-height: 1.8em; text-align: left; width: 800px;">' +
-    '<br>' + 
+    '<br>' +
     '星マークが＋マークの中央または上下両方に表示された場合は、矢印がまもなく表示されることを示します。<br>' +
-    '<br>' + 
+    '<br>' +
     '星マークが＋マークの上または下に表示された場合は、矢印がまもなく表示されることと、表示される場所の両方を示します。' +
-    '<br>' + 
-    '<br>' + 
+    '<br>' +
+    '<br>' +
     '注意は常に＋マークに固定するようにしますが、星マークが表示されたときはその場所に注意を向けてもかまいません。</p>' +
     '<div style="position: absolute; left:20%; top: 90%; transform: translate(-50%, -50%); font-size: 2vmin;">' +
     '戻る： \'B\' キー</div>' +
@@ -451,19 +451,19 @@ const showTaskInstruction = (settings) => ({
     // 5 ページ目
     '<p style="font-size: 2vmin; line-height: 1.8em; text-align: left; width: 800px;">' +
     'この課題は 4 つのセクションで構成されています。<br>' +
-    '<br>' + 
+    '<br>' +
     '最初に練習が行われます。所要時間は約 2 分です。<br>' +
-    '<br>' + 
+    '<br>' +
     '残りの 3 つのセクションでは本番の課題が行われます。各セクションの所要時間は約 5 分です。' +
     '各セクションの後に「休憩を取ってください」というメッセージが表示され、短い休憩時間が取られます。<br>' +
-    '<br>' + 
-    '課題全体の所要時間は約 20 分です。</p>' +
     '<br>' +
-    '<br>' + 
+    //'課題全体の所要時間は約 20 分です。</p>' +
+    '<br>' +
+    '<br>' +
     '<p style="font-size: 2vmin; line-height: 1.8em; text-align: center; width: 800px;">' +
-    'スペースキーを押すと練習課題が始まります。</p>' +
-    '<br>' + 
-    '<br>' + 
+    'スペースキーを押すと練習課題に進みます。</p>' +
+    '<br>' +
+    '<br>' +
     '<div style="position: absolute; left:20%; top: 90%; transform: translate(-50%, -50%); font-size: 2vmin;">' +
     '戻る： \'B\' キー</div>' +
     '<div style="position: absolute; left:80%; top: 90%; transform: translate(-50%, -50%); font-size: 2vmin;">' +
@@ -489,15 +489,16 @@ const showPracticeResult = (title) => ({
     const correct_count = correct_trials.count();
     const trial_count = correct_count + failure_trial.count();
     const response_times = practice_trials.filterCustom((trial) => trial.rt != null).select('rt');
-    trial.stimulus = 
+    trial.stimulus =
       '<p style="font-size: 2vmin; line-height: 1.8em; text-align: left; width: 800px;">' +
       '以上で練習用課題は終了です。<br>' +
-      '<br>' + 
-      `正答率: ${Math.round(correct_count/trial_count * 1000) / 10} %<br>` + 
+      '<br>' +
+      `正答率: ${Math.round(correct_count/trial_count * 1000) / 10} %<br>` +
       `キー押しにかかる平均時間: ${Math.round(response_times.mean())} ミリ秒<br>` +
-      '<br>' + 
-      'これから、本番の課題が実施されます。<br>' + 
-      '<br>' + 
+      '<br>' +
+      'これから、本番の課題が実施されます。<br>' +
+      '本番では反応時間や正誤のフィードバックはありません。<br>' +
+      '<br>' +
       '本番の課題は 3 つのセクションで構成されています。各セクションの所要時間は約 5 分で、合計の所要時間は約 15 分です。<br>' +
       '<br>' +
       '<br></p>';
@@ -515,10 +516,10 @@ const showSectionInformation = (index) => ({
     '<p style="font-size: 2vmin; line-height: 1.8em; text-align: center; width: 800px;">' +
     `次の課題は ${index + 1} 回目の課題です。<br>` +
     '<br>' +
-    '課題を継続する前に少し休憩を取ってください。<br>' +
-    '<br>' + 
+    '課題を始める前に必要に応じて休憩を取り、準備ができたら開始してください。<br>' +
     '<br>' +
-    '<br>' + 
+    '<br>' +
+    '<br>' +
     'スペースキーを押すと課題が始まります。</p>',
   choices: ' ',
 });
@@ -532,13 +533,16 @@ const showGetReady = (settings) => ({
   type: jsPsychHtmlKeyboardResponse,
   stimulus:
     '<p style="font-size: 2vmin; line-height: 1.8em; text-align: center; width: 800px;">' +
-    '課題が始まります。準備はよろしいですか。<br>' +
-    '<br>' + 
+    '課題が始まります。<br>' +
     '<br>' +
     `左手の人差し指を '${settings.responseKey.left}' キーに、` +
-    `右手の人差し指を '${settings.responseKey.right}' キーにおいてください。</p>`,
-  choices: 'NO_KEYS',
-  trial_duration: settings.duration.ready,
+    `右手の人差し指を '${settings.responseKey.right}' キーにおいてください。` +
+    '<br>' +
+    '<br>' +
+    '準備ができたら，スペースキーを押して始めてください。</p>',
+  choices: ' ',
+  //response_ends_trial: True,
+  //trial_duration: settings.duration.ready,
 });
 
 /**
@@ -889,8 +893,7 @@ const showEndInstruction = () => ({
   type: jsPsychInstructions,
   pages: [
     '<p style="font-size: 22px; line-height: 1.8em; text-align: left; width: 800px;">' +
-    '課題は終了しました。キーボードのキーをどれか押すと、結果が保存されて課題画面が消えます。' +
-    'その後、ブラウザーを閉じてください。<br>ご参加、ありがとうございました。</p>',
+    'この課題は終了です。キーボードのキーをどれか押すと、結果が保存されて，次の課題に進みます',
   ],
   key_forward: ' ',
   key_backward: 'B',
@@ -921,7 +924,7 @@ const showEndInstruction = () => ({
   // ディレクトリのパスを取得します。
   const imageDirectory = userSettings.imageDirectory.endsWith('/') ?
     userSettings.imageDirectory : userSettings.imageDirectory + '/';
-  
+
   // 画像ファイルのパスを作成します。
   const cueImagePath = imageDirectory + userSettings.cue.image;
   const cueSize = { w: userSettings.cue.size, h: userSettings.cue.size };
@@ -1219,7 +1222,7 @@ const drawText = (context, drawingInfo, sizeInfo) => {
   const { actualBoundingBoxAscent, actualBoundingBoxDescent } = context.measureText(text);
   const calibratedY = y + actualBoundingBoxAscent - (actualBoundingBoxAscent + actualBoundingBoxDescent) / 2
   context.fillText(text, x, calibratedY);
-  
+
   // デバッグ用に描画位置とテキストのバウンディングボックスを描画します。
   // drawMarker(context, x, y);
   // drawBoundingBox(context, text, x, calibratedY);
@@ -1281,7 +1284,7 @@ const drawCanvasBackground = (context, color) => {
 
 /**
  * キャンバスの描画に必要なサイズ情報を取得します。
- * @param {Canvas} canvas 
+ * @param {Canvas} canvas
  * @returns サイズ情報
  */
 const getSize = (canvas) => {
